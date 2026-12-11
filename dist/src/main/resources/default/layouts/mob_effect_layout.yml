@@ -1,11 +1,13 @@
 mob_effect_absorption:  
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_absorption
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -15,12 +17,14 @@ mob_effect_absorption:
           operation: "=="
 mob_effect_bad_omen:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_bad_omen
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -30,12 +34,14 @@ mob_effect_bad_omen:
           operation: "=="
 mob_effect_blindness:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_blindness
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -45,12 +51,14 @@ mob_effect_blindness:
           operation: "=="
 mob_effect_conduit_power:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_conduit_power
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -60,12 +68,14 @@ mob_effect_conduit_power:
           operation: "=="
 mob_effect_darkness:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_darkness
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -75,12 +85,14 @@ mob_effect_darkness:
           operation: "=="
 mob_effect_dolphins_grace:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_dolphins_grace
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -90,12 +102,14 @@ mob_effect_dolphins_grace:
           operation: "=="
 mob_effect_fire_resistance:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_fire_resistance
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -105,12 +119,14 @@ mob_effect_fire_resistance:
           operation: "=="
 mob_effect_glowing:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_glowing
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -120,12 +136,14 @@ mob_effect_glowing:
           operation: "=="
 mob_effect_haste:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_haste
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -135,12 +153,14 @@ mob_effect_haste:
           operation: "=="
 mob_effect_health_boost:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_health_boost
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -150,12 +170,14 @@ mob_effect_health_boost:
           operation: "=="
 mob_effect_hero_of_the_village:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_hero_of_the_village
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -165,12 +187,14 @@ mob_effect_hero_of_the_village:
           operation: "=="
 mob_effect_hunger:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_hunger
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -180,12 +204,14 @@ mob_effect_hunger:
           operation: "=="
 mob_effect_infested:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_infested
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -195,12 +221,14 @@ mob_effect_infested:
           operation: "=="
 mob_effect_instant_damage:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_instant_damage
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -210,12 +238,14 @@ mob_effect_instant_damage:
           operation: "=="
 mob_effect_instant_health:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_instant_health
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -225,12 +255,14 @@ mob_effect_instant_health:
           operation: "=="
 mob_effect_invisibility:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_invisibility
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -240,12 +272,14 @@ mob_effect_invisibility:
           operation: "=="
 mob_effect_jump_boost:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_jump_boost
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -255,12 +289,14 @@ mob_effect_jump_boost:
           operation: "=="
 mob_effect_levitation:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_levitation
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -270,12 +306,14 @@ mob_effect_levitation:
           operation: "=="
 mob_effect_luck:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_luck
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -285,12 +323,14 @@ mob_effect_luck:
           operation: "=="
 mob_effect_mining_fatigue:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_mining_fatigue
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -300,12 +340,14 @@ mob_effect_mining_fatigue:
           operation: "=="
 mob_effect_nausea:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_nausea
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -315,12 +357,14 @@ mob_effect_nausea:
           operation: "=="
 mob_effect_night_vision:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_night_vision
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -330,12 +374,14 @@ mob_effect_night_vision:
           operation: "=="
 mob_effect_oozing:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_oozing
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -345,12 +391,14 @@ mob_effect_oozing:
           operation: "=="
 mob_effect_poison:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_poison
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -360,12 +408,14 @@ mob_effect_poison:
           operation: "=="
 mob_effect_raid_omen:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_raid_omen
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -375,12 +425,14 @@ mob_effect_raid_omen:
           operation: "=="
 mob_effect_regeneration:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_regeneration
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -390,12 +442,14 @@ mob_effect_regeneration:
           operation: "=="
 mob_effect_resistance:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_resistance
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -405,12 +459,14 @@ mob_effect_resistance:
           operation: "=="
 mob_effect_saturation:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_saturation
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -420,12 +476,14 @@ mob_effect_saturation:
           operation: "=="
 mob_effect_slowness:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_slowness
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -435,12 +493,14 @@ mob_effect_slowness:
           operation: "=="
 mob_effect_slow_falling:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_slow_falling
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -450,12 +510,14 @@ mob_effect_slow_falling:
           operation: "=="
 mob_effect_speed:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_speed
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -465,12 +527,14 @@ mob_effect_speed:
           operation: "=="
 mob_effect_strength:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_strength
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -480,12 +544,14 @@ mob_effect_strength:
           operation: "=="
 mob_effect_trial_omen:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_trial_omen
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -495,12 +561,14 @@ mob_effect_trial_omen:
           operation: "=="
 mob_effect_unluck:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_unluck
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -510,12 +578,14 @@ mob_effect_unluck:
           operation: "=="
 mob_effect_water_breathing:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_water_breathing
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -525,12 +595,14 @@ mob_effect_water_breathing:
           operation: "=="
 mob_effect_weakness:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_weakness
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -540,12 +612,14 @@ mob_effect_weakness:
           operation: "=="
 mob_effect_weaving:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_weaving
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -555,12 +629,14 @@ mob_effect_weaving:
           operation: "=="
 mob_effect_wind_charged:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_wind_charged
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:
@@ -570,12 +646,14 @@ mob_effect_wind_charged:
           operation: "=="
 mob_effect_wither:
   group: mob_effect
+  group-align: center
   images:
     1:
       image: mob_effect_wither
-      group-x: 10
-      y: 10
-      scale: 0.5
+      x: 110
+      group-x: 40
+      y: 96
+      scale: 2
       layer: 254
       background: false
       conditions:

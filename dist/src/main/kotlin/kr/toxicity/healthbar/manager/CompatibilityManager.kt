@@ -19,16 +19,7 @@ object CompatibilityManager : BetterHealthBerManager {
         "Citizens" to {
             CitizensCompatibility()
         },
-        "Skript" to {
-            SkriptCompatibility()
-        },
-        "Parties" to {
-            PartiesCompatibility()
-        },
-        "LevelledMobs" to {
-            LevelledMobsCompatibility()
-        },
-        "BetterHud" to {
+        "Kokonut_HUD" to {
             BetterHudCompatibility()
         }
     )

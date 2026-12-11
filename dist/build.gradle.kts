@@ -10,31 +10,13 @@ plugins {
 dependencies {
     shade(libs.bundles.library.shaded)
 
-    shade(project(":bedrock:geyser")) { isTransitive = false }
-    shade(project(":bedrock:floodgate")) { isTransitive = false }
-    shade(project(":modelengine:legacy")) { isTransitive = false }
-    shade(project(":modelengine:current")) { isTransitive = false }
-
-    shade(project(":nms:v1_20_R4", configuration = "reobf")) { isTransitive = false }
-    shade(project(":nms:v1_21_R1", configuration = "reobf")) { isTransitive = false }
-    shade(project(":nms:v1_21_R2", configuration = "reobf")) { isTransitive = false }
-    shade(project(":nms:v1_21_R3", configuration = "reobf")) { isTransitive = false }
-    shade(project(":nms:v1_21_R4", configuration = "reobf")) { isTransitive = false }
-    shade(project(":nms:v1_21_R5", configuration = "reobf")) { isTransitive = false }
-    shade(project(":nms:v1_21_R6", configuration = "reobf")) { isTransitive = false }
-    shade(project(":nms:v1_21_R7", configuration = "reobf")) { isTransitive = false }
-    shade(project(":nms:v26_R1")) { isTransitive = false }
-    shade(project(":nms:v26_R2")) { isTransitive = false }
     shade(project(":nms:v26_R3")) { isTransitive = false }
 
     compileOnly("io.lumine:Mythic-Dist:5.14.0")
-    compileOnly("io.github.arcaneplugins:levelledmobs-plugin:4.0.3.1")
     compileOnly("me.clip:placeholderapi:2.12.3")
-    compileOnly("com.alessiodp.parties:parties-bukkit:3.2.16")
     compileOnly("io.github.toxicity188:BetterHud-bukkit-api:2.0.0")
     compileOnly("io.github.toxicity188:bettermodel-bukkit-api:3.0.0")
     compileOnly("net.citizensnpcs:citizens-main:2.0.44-SNAPSHOT")
-    compileOnly("com.github.SkriptLang:Skript:2.17.2")
 }
 
 val pluginVersion = version.toString()
@@ -109,18 +91,11 @@ bukkitPluginYaml {
     foliaSupported = true
     libraries = dependenciesContent
     softDepend = listOf(
-        "BetterHud",
-        "BetterModel",
-        "ModelEngine",
+        "Kokonut_HUD",
+        "Kokonut_Model",
         "MythicMobs",
         "PlaceholderAPI",
-        "Citizens",
-        "Skript",
-        "SkBee",
-        "skript-placeholders",
-        "skript-reflect",
-        "LevelledMobs",
-        "Parties"
+        "Citizens"
     )
     commands.create("healthbar") {
         aliases = listOf("hb")

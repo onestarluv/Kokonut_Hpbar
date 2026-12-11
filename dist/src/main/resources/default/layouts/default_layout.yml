@@ -1,47 +1,72 @@
+# Layout coordinates: x grows right, y is the top of each image/text and grows up.
+# Bar art and mob effect icons are drawn at scale 2 (integer scales keep pixel art intact),
+# and the whole health bar is scaled down in default_healthbar.yml. The frame bottom sits at y=0.
+# The name is drawn twice with opposite conditions so its background plate can be short
+# (name only) or tall (effect icon row above the name). The plate grows with the name and,
+# when tall, with the icon row (40px per icon, centred like the icons).
+# Name glyphs fill rows 2..21 of their cell (shadow included), so y: 58 leaves 6px above and
+# below the name on both plates; the icon row sits 4px above the name.
 default_layout:
   images:
     1:
-      image: empty
+      image: hp_frame
+      x: 0
+      y: 28
+      scale: 2
     2:
-      image: first
+      image: hp_trail
+      x: 8
+      y: 20
+      scale: 2
       listener:
         class: health_before
     3:
-      image: red
+      image: hp_fill
+      x: 8
+      y: 20
+      scale: 2
       listener:
         class: health
-      conditions:
-        1:
-          first: health_percentage
-          second: 0.33
-          operation: "<"
-    4:
-      image: yellow
-      listener:
-        class: health
-      conditions:
-        1:
-          first: health_percentage
-          second: 0.33
-          operation: ">="
-        2:
-          first: health_percentage
-          second: 0.66
-          operation: "<"
-    5:
-      image: green
-      listener:
-        class: health
-      conditions:
-        1:
-          first: health_percentage
-          second: 0.66
-          operation: ">="
   texts:
     1:
       text: default_text
       pattern: "[entity_name]"
       align: center
-      x: 60
-      y: 20
-      scale: 0.5
+      x: 128
+      y: 58
+      scale: 1
+      layer: 10
+      background:
+        color: "446c70"
+        y: 62
+        height: 32
+        padding: 8
+        layer: 1
+      conditions:
+        1:
+          first: potion_effect_count
+          second: 0
+          operation: "=="
+    2:
+      text: default_text
+      pattern: "[entity_name]"
+      align: center
+      x: 128
+      y: 58
+      scale: 1
+      layer: 10
+      background:
+        color: "446c70"
+        y: 102
+        height: 72
+        padding: 8
+        layer: 1
+        min-width:
+          count: potion_effect_count
+          step: 40
+          width: 36
+      conditions:
+        1:
+          first: potion_effect_count
+          second: 0
+          operation: ">"

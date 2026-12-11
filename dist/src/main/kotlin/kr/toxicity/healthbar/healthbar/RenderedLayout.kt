@@ -2,7 +2,9 @@ package kr.toxicity.healthbar.healthbar
 
 import kr.toxicity.healthbar.api.healthbar.GroupIndex
 import kr.toxicity.healthbar.api.event.HealthBarCreateEvent
+import kr.toxicity.healthbar.api.component.PixelComponent
 import kr.toxicity.healthbar.api.layout.LayoutGroup
+import kr.toxicity.healthbar.layout.LayoutGroupImpl
 import kr.toxicity.healthbar.api.nms.PacketBundler
 import kr.toxicity.healthbar.api.nms.VirtualTextDisplay
 import kr.toxicity.healthbar.api.renderer.ImageRenderer
@@ -12,6 +14,8 @@ import org.bukkit.Location
 
 class RenderedLayout(group: LayoutGroup, pair: HealthBarCreateEvent) {
     val group = group.group()
+    private val centerInGroup = (group as? LayoutGroupImpl)?.centerInGroup == true
+    private val groupX = group.images().firstOrNull()?.groupX() ?: group.texts().firstOrNull()?.groupX() ?: 0
     val images = group.images().map {
         it.createImageRenderer(pair)
     }.toMutableList()
@@ -20,6 +24,11 @@ class RenderedLayout(group: LayoutGroup, pair: HealthBarCreateEvent) {
     }.toMutableList()
 
     fun createPool(data: HealthBarCreateEvent, indexes: Map<String, GroupIndex>) = RenderedEntityPool(data, indexes)
+
+    fun canRenderAny() = images.any { it.canRender() } || texts.any { it.canRender() }
+
+    /** Pixel shift that centres this member when [total] members of its group render this tick. */
+    fun groupShift(total: Int) = if (centerInGroup && total > 1) -(total - 1) * groupX / 2 else 0
 
     inner class RenderedEntityPool(
         private val data: HealthBarCreateEvent,
@@ -37,7 +46,7 @@ class RenderedLayout(group: LayoutGroup, pair: HealthBarCreateEvent) {
 
         var max = 0
 
-        fun update(bundler: PacketBundler): Boolean {
+        fun update(bundler: PacketBundler, totals: Map<String, Int>): Boolean {
             entities.removeIf {
                 !it.hasNext()
             }
@@ -49,8 +58,9 @@ class RenderedLayout(group: LayoutGroup, pair: HealthBarCreateEvent) {
                 indexes[s]
             }?.next() ?: 0
             max = 0
+            val shift = groupShift(group?.let { totals[it] } ?: 0)
             imageMap.forEach {
-                it.update(count)
+                it.update(count, shift)
             }
             return true
         }
@@ -103,8 +113,8 @@ class RenderedLayout(group: LayoutGroup, pair: HealthBarCreateEvent) {
                 }
             }
 
-            fun update(count: Int) {
-                comp = renderer.render(count)
+            fun update(count: Int, shift: Int) {
+                comp = renderer.render(count).let { PixelComponent(it.pixel + shift, it.component) }
                 val length = comp.pixel + comp.component.width
                 if (renderer is ImageRenderer && renderer.isBackground && max < length) max = length
             }

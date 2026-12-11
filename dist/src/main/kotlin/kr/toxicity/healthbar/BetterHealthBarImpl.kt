@@ -8,11 +8,7 @@ import kr.toxicity.healthbar.api.nms.NMS
 import kr.toxicity.healthbar.api.pack.PackType
 import kr.toxicity.healthbar.api.plugin.ReloadState
 import kr.toxicity.healthbar.api.scheduler.WrappedScheduler
-import kr.toxicity.healthbar.bedrock.FloodgateAdapter
-import kr.toxicity.healthbar.bedrock.GeyserAdapter
 import kr.toxicity.healthbar.manager.*
-import kr.toxicity.healthbar.modelengine.CurrentModelEngineAdapter
-import kr.toxicity.healthbar.modelengine.LegacyModelEngineAdapter
 import kr.toxicity.healthbar.pack.PackGenerator
 import kr.toxicity.healthbar.pack.PackResource
 import kr.toxicity.healthbar.pack.PackUploader
@@ -20,7 +16,6 @@ import kr.toxicity.healthbar.scheduler.FoliaScheduler
 import kr.toxicity.healthbar.scheduler.StandardScheduler
 import kr.toxicity.healthbar.util.*
 import kr.toxicity.healthbar.version.MinecraftVersion
-import kr.toxicity.healthbar.version.ModelEngineVersion
 import kr.toxicity.model.api.tracker.EntityTrackerRegistry
 import net.kyori.adventure.platform.bukkit.BukkitAudiences
 import net.kyori.adventure.text.Component
@@ -78,47 +73,22 @@ class BetterHealthBarImpl : BetterHealthBar() {
     override fun onEnable() {
         val log = ArrayList<String>()
         val manager = Bukkit.getPluginManager()
-        nms = when (MinecraftVersion.current) {
-            MinecraftVersion.version26_3 -> kr.toxicity.healthbar.nms.v26_R3.NMSImpl()
-            MinecraftVersion.version26_2 -> kr.toxicity.healthbar.nms.v26_R2.NMSImpl()
-            MinecraftVersion.version26_1, MinecraftVersion.version26_1_1, MinecraftVersion.version26_1_2 -> kr.toxicity.healthbar.nms.v26_R1.NMSImpl()
-            MinecraftVersion.version1_21_11 -> kr.toxicity.healthbar.nms.v1_21_R7.NMSImpl()
-            MinecraftVersion.version1_21_9, MinecraftVersion.version1_21_10 -> kr.toxicity.healthbar.nms.v1_21_R6.NMSImpl()
-            MinecraftVersion.version1_21_6, MinecraftVersion.version1_21_7, MinecraftVersion.version1_21_8 -> kr.toxicity.healthbar.nms.v1_21_R5.NMSImpl()
-            MinecraftVersion.version1_21_5 -> kr.toxicity.healthbar.nms.v1_21_R4.NMSImpl()
-            MinecraftVersion.version1_21_4 -> kr.toxicity.healthbar.nms.v1_21_R3.NMSImpl()
-            MinecraftVersion.version1_21_2, MinecraftVersion.version1_21_3 -> kr.toxicity.healthbar.nms.v1_21_R2.NMSImpl()
-            MinecraftVersion.version1_21, MinecraftVersion.version1_21_1 -> kr.toxicity.healthbar.nms.v1_21_R1.NMSImpl()
-            MinecraftVersion.version1_20_5, MinecraftVersion.version1_20_6 -> kr.toxicity.healthbar.nms.v1_20_R4.NMSImpl()
-            else -> {
-                warn(
-                    "Unsupported version found: ${MinecraftVersion.current}",
-                    "Plugin will be disabled."
-                )
-                manager.disablePlugin(this)
-                return
-            }
+        if (MinecraftVersion.current != MinecraftVersion.version26_3) {
+            warn(
+                "Unsupported version found: ${MinecraftVersion.current}",
+                "Only 26.3 is supported. Plugin will be disabled."
+            )
+            manager.disablePlugin(this)
+            return
         }
-        manager.getPlugin("ModelEngine")?.let {
-            runWithHandleException("Failed to load ModelEngine support.") {
-                @Suppress("DEPRECATION")
-                val version = ModelEngineVersion(it.description.version)
-                model = if (version >= ModelEngineVersion.version_4_0_0) CurrentModelEngineAdapter() else LegacyModelEngineAdapter()
-                log.add("ModelEngine support enabled: $version")
-            }
-        } ?: run {
-            if (manager.isPluginEnabled("BetterModel")) model = ModelAdapter {
+        nms = kr.toxicity.healthbar.nms.v26_R3.NMSImpl()
+        if (manager.isPluginEnabled("Kokonut_Model")) {
+            model = ModelAdapter {
                 EntityTrackerRegistry.registry(it.uniqueId)?.trackers()?.maxOfOrNull { t ->
                     t.height()
                 }
             }
-        }
-        if (manager.isPluginEnabled("Geyser-Spigot")) {
-            log.add("Geyser support enabled.")
-            bedrock = GeyserAdapter()
-        } else if (manager.isPluginEnabled("floodgate")) {
-            log.add("Floodgate support enabled.")
-            bedrock = FloodgateAdapter()
+            log.add("Kokonut_Model support enabled.")
         }
         audiences = BukkitAudiences.create(this)
         getCommand("healthbar")?.setExecutor { commandSender, _, _, _ ->

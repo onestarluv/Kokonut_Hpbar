@@ -1,24 +1,15 @@
-empty:
-  file: empty.png
+hp_frame:
   type: single
+  file: hp_frame.png
 
-first:
+# Ticks are drawn into hp_fill.png every 10% (12px of 120px).
+hp_trail:
   type: listener
-  file: first.png
+  file: hp_trail.png
   split-type: left
-  split: 25
-red:
+  split: 60
+hp_fill:
   type: listener
-  file: red.png
+  file: hp_fill.png
   split-type: left
-  split: 25
-yellow:
-  type: listener
-  file: yellow.png
-  split-type: left
-  split: 25
-green:
-  type: listener
-  file: green.png
-  split-type: left
-  split: 25
+  split: 60

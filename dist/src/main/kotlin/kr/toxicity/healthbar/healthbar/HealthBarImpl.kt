@@ -1,5 +1,6 @@
 package kr.toxicity.healthbar.healthbar
 
+import kr.toxicity.healthbar.api.component.PixelComponent
 import kr.toxicity.healthbar.api.component.WidthComponent
 import kr.toxicity.healthbar.api.condition.HealthBarCondition
 import kr.toxicity.healthbar.api.equation.HealthBarEquation
@@ -92,6 +93,14 @@ class HealthBarImpl(
             RenderedLayout(it,  event)
         }.toMutableList()
 
+        /** How many layouts of each group render this tick, for `group-align: center`. */
+        fun groupTotals(): Map<String, Int> = HashMap<String, Int>().apply {
+            render.forEach {
+                val g = it.group ?: return@forEach
+                if (it.canRenderAny()) merge(g, 1, Int::plus)
+            }
+        }
+
         var d = 0
         private var tick = 0.0
         val position get() = event.toEntityLocation(tick++)
@@ -132,8 +141,9 @@ class HealthBarImpl(
                 var result = false
                 var max = 0
                 val pool = ArrayList<RenderedLayout.RenderedEntityPool>()
+                val totals = groupTotals()
                 displays.forEach {
-                    if (it.update(bundler)) {
+                    if (it.update(bundler, totals)) {
                         result = true
                         if (max < it.max) max = it.max
                         pool.add(it)
@@ -214,6 +224,7 @@ class HealthBarImpl(
         private fun render(): WidthComponent {
             var comp = EMPTY_WIDTH_COMPONENT
             var max = 0
+            val totals = groupTotals()
             render.forEach {
                 val imageRender = it.images.filter { r ->
                     r.canRender()
@@ -225,14 +236,15 @@ class HealthBarImpl(
                 val next = it.group?.let { s ->
                     indexes[s]
                 }?.next() ?: 0
+                val shift = it.groupShift(it.group?.let { s -> totals[s] } ?: 0)
                 imageRender.forEach { image ->
-                    val render = image.render(next)
+                    val render = image.render(next).let { r -> PixelComponent(r.pixel + shift, r.component) }
                     val length = render.pixel + render.component.width
                     if (image.isBackground && max < length) max = length
                     comp += render.pixel.toSpaceComponent() + render.component + (-length).toSpaceComponent() + NEW_LAYER
                 }
                 textRender.forEach { text ->
-                    val render = text.render(next)
+                    val render = text.render(next).let { r -> PixelComponent(r.pixel + shift, r.component) }
                     val length = render.pixel + render.component.width
                     comp += render.pixel.toSpaceComponent() + render.component + (-length).toSpaceComponent() + NEW_LAYER
                 }

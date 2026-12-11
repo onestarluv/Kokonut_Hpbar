@@ -1,3 +1,10 @@
+# Galmuri9 (same face as the server's world font), SIL OFL 1.1 - see fonts/Galmuri-OFL.md.
+# Galmuri9 is pixel-exact at size 10; 20 draws each font pixel as 2x2, matching the bar art.
+# shadow is baked into the glyph bitmaps (offset in bitmap pixels; 2 = one font pixel).
+# An `outline: { color: "000000", width: 1 }` section can be added the same way.
 default_text:
-  file: "default_font.ttf"
-  scale: 16
+  file: "galmuri9.ttf"
+  scale: 20
+  shadow:
+    color: "000000"
+    offset: 2

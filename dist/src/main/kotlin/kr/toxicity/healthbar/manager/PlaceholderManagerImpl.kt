@@ -33,6 +33,9 @@ object PlaceholderManagerImpl : PlaceholderManager, BetterHealthBerManager {
             addPlaceholder("armor") { e: HealthBarCreateEvent ->
                 e.entity.entity().armor
             }
+            addPlaceholder("potion_effect_count") { e: HealthBarCreateEvent ->
+                e.entity.entity().activePotionEffects.size
+            }
         }
         PlaceholderContainer.STRING.run {
             addPlaceholder("entity_type") { e: HealthBarCreateEvent ->

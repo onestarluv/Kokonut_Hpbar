@@ -22,6 +22,8 @@ class LayoutGroupImpl(
     private val encodedName = encodeKey(EncodeManager.EncodeNamespace.FONT, "$name/images")
     private val imageKey = createAdventureKey(encodedName)
     private val group = section.getString("group")
+    /** `group-align: center` centres the rendered members of [group] around this layout's x. */
+    val centerInGroup = section.getString("group-align").equals("center", ignoreCase = true)
 
     private var i = 0
 

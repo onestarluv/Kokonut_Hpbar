@@ -8,6 +8,7 @@ import kr.toxicity.healthbar.api.text.TextBitmap
 import kr.toxicity.healthbar.pack.PackResource
 import kr.toxicity.healthbar.text.HealthBarTextImpl
 import kr.toxicity.healthbar.util.*
+import org.bukkit.configuration.ConfigurationSection
 import java.awt.Font
 import java.awt.font.FontRenderContext
 import java.awt.image.BufferedImage
@@ -64,7 +65,7 @@ object TextManagerImpl : TextManager, BetterHealthBerManager {
                         if (!exists()) throw RuntimeException("Unable to find this font: $path")
                     })
                     .deriveFont(configurationSection.getInt("scale", 16).coerceAtLeast(1).toFloat())
-                val parse = parseFont(file.path, font)
+                val parse = parseFont(file.path, font, GlyphEffect.of(configurationSection))
                 textMap.putSync("text", s) {
                     parse
                 }
@@ -94,7 +95,64 @@ object TextManagerImpl : TextManager, BetterHealthBerManager {
         }
     }
 
-    private fun parseFont(path: String, font: Font): HealthBarTextImpl {
+    /**
+     * Outline and drop shadow baked into every glyph bitmap, read from a text's `outline` and `shadow` sections:
+     * ```
+     * outline: { color: "000000", width: 1 }
+     * shadow: { color: "000000", offset: 2 }
+     * ```
+     */
+    private class GlyphEffect(
+        private val outlineColor: Int,
+        val outlineWidth: Int,
+        private val shadowColor: Int,
+        private val shadowOffset: Int,
+    ) {
+        companion object {
+            val NONE = GlyphEffect(0, 0, 0, 0)
+
+            private fun color(section: ConfigurationSection) =
+                (section.getString("color")?.toIntOrNull(16) ?: 0) or (0xFF shl 24)
+
+            fun of(section: ConfigurationSection): GlyphEffect {
+                val outline = section.getConfigurationSection("outline")
+                val shadow = section.getConfigurationSection("shadow")
+                if (outline == null && shadow == null) return NONE
+                return GlyphEffect(
+                    outline?.let { color(it) } ?: 0,
+                    outline?.getInt("width", 1)?.coerceAtLeast(0) ?: 0,
+                    shadow?.let { color(it) } ?: 0,
+                    shadow?.getInt("offset", 1)?.coerceAtLeast(0) ?: 0,
+                )
+            }
+        }
+
+        val padding get() = outlineWidth * 2 + shadowOffset
+
+        fun apply(glyph: BufferedImage): BufferedImage {
+            if (this === NONE) return glyph
+            val w = glyph.width
+            val h = glyph.height
+            fun solid(x: Int, y: Int) = x in 0..<w && y in 0..<h && (glyph.getRGB(x, y) ushr 24) > 0
+            fun outlined(x: Int, y: Int): Boolean {
+                for (dx in -outlineWidth..outlineWidth) for (dy in -outlineWidth..outlineWidth) {
+                    if (solid(x + dx, y + dy)) return true
+                }
+                return false
+            }
+            return BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB).also {
+                for (x in 0..<w) for (y in 0..<h) {
+                    when {
+                        solid(x, y) -> it.setRGB(x, y, glyph.getRGB(x, y))
+                        outlineWidth > 0 && outlined(x, y) -> it.setRGB(x, y, outlineColor)
+                        shadowOffset > 0 && outlined(x - shadowOffset, y - shadowOffset) -> it.setRGB(x, y, shadowColor)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun parseFont(path: String, font: Font, effect: GlyphEffect): HealthBarTextImpl {
         val imageMap = TreeMap<Int, MutableSet<CharImage>>()
         val charWidth = HashMap<Int, Int>()
 
@@ -114,12 +172,12 @@ object TextManagerImpl : TextManager, BetterHealthBerManager {
         (0..0x10FFFF).filter {
             font.canDisplay(it)
         }.forEachAsync {
-            BufferedImage(font.size, height, BufferedImage.TYPE_INT_ARGB).apply {
+            BufferedImage(font.size + effect.padding, height, BufferedImage.TYPE_INT_ARGB).apply {
                 createGraphics().run {
-                    fill(font.createGlyphVector(frc, it.parseChar()).getOutline(0F, font.size.toFloat()))
+                    fill(font.createGlyphVector(frc, it.parseChar()).getOutline(effect.outlineWidth.toFloat(), font.size.toFloat()))
                     dispose()
                 }
-            }.removeEmptyWidth()?.let { image ->
+            }.let(effect::apply).removeEmptyWidth()?.let { image ->
                 register(it, image.image)
             }
         }
