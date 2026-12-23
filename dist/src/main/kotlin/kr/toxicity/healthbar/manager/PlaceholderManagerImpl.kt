@@ -46,12 +46,13 @@ object PlaceholderManagerImpl : PlaceholderManager, BetterHealthBerManager {
             }
             addPlaceholder("entity_name") { e: HealthBarCreateEvent ->
                 val entity = e.entity.entity()
-                if (entity is Player && Bukkit.getPluginManager().isPluginEnabled("Kokonut-Core")) {
-                    PlayerBarName.resolve(entity)
+                if (entity is Player && hasCore()) {
+                    PlayerBarName.nickname(entity)
                 } else {
                     KoreanNames.nameOf(entity)
                 }
             }
+            addPlaceholder("entity_title") { e: HealthBarCreateEvent -> titleOf(e) }
         }
         PlaceholderContainer.BOOL.run {
             addPlaceholder("has_potion_effect", placeholder(1) {
@@ -69,6 +70,7 @@ object PlaceholderManagerImpl : PlaceholderManager, BetterHealthBerManager {
             addPlaceholder("is_player") { e: HealthBarCreateEvent ->
                 e.entity.entity() is Player
             }
+            addPlaceholder("has_title") { e: HealthBarCreateEvent -> titleOf(e).isNotEmpty() }
             addPlaceholder("is_mythic_mob") { e: HealthBarCreateEvent ->
                 e.entity.mob() is MythicActiveMob
             }
@@ -76,6 +78,13 @@ object PlaceholderManagerImpl : PlaceholderManager, BetterHealthBerManager {
                 e.entity.mob() == null
             }
         }
+    }
+
+    private fun hasCore() = Bukkit.getPluginManager().isPluginEnabled("Kokonut-Core")
+
+    private fun titleOf(e: HealthBarCreateEvent): String {
+        val entity = e.entity.entity()
+        return if (entity is Player && hasCore()) PlayerBarName.title(entity) else ""
     }
 
     override fun reload(resource: PackResource) {

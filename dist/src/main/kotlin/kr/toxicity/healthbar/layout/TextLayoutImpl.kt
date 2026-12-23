@@ -75,6 +75,7 @@ class TextLayoutImpl(
      *     count: potion_effect_count
      *     step: 40
      *     width: 36
+     *     text: "[entity_title]"  # optional: also cover this text, drawn by another entry in the same font
      * ```
      * The plate is built from solid tiles of power-of-two widths so any width is a few glyphs.
      */
@@ -89,6 +90,9 @@ class TextLayoutImpl(
         }
         private val step = section.getInt("min-width.step")
         private val itemWidth = section.getInt("min-width.width")
+        private val otherText = section.getString("min-width.text")?.let {
+            PlaceholderContainer.toString(PlaceholderOption.EMPTY, it)
+        }
         private val tiles = generateSequence(256) { if (it > 1) it / 2 else null }.toList()
         private lateinit var key: Key
 
@@ -117,7 +121,10 @@ class TextLayoutImpl(
 
         fun minWidth(event: HealthBarCreateEvent): Int {
             val n = (count?.value(event) as? Number)?.toInt() ?: 0
-            return if (n > 0) (n - 1) * step + itemWidth else 0
+            return maxOf(
+                if (n > 0) (n - 1) * step + itemWidth else 0,
+                otherText?.let { length(it.apply(event)) } ?: 0
+            )
         }
 
         fun component(width: Int): WidthComponent {
@@ -133,6 +140,20 @@ class TextLayoutImpl(
                 }
             }
             return comp
+        }
+    }
+
+    private fun length(component: Component): Int {
+        return ((component as? TextComponent)?.let {
+            val s = it.style()
+            var i = 0
+            if (s.hasDecoration(TextDecoration.BOLD)) i++
+            if (s.hasDecoration(TextDecoration.ITALIC)) i++
+            it.content().codePoints().map { c ->
+                (if (c == ' '.code) 4 else (textWidth[c] ?: 0) + 1) + i
+            }.sum()
+        } ?: 0) + component.children().sumOf {
+            length(it)
         }
     }
 
@@ -208,19 +229,6 @@ class TextLayoutImpl(
         override fun render(groupCount: Int): PixelComponent {
             val key = if (keys.isNotEmpty()) keys[groupCount.coerceAtMost(keys.lastIndex)] else defaultWidth
             val target = pattern.apply(pair)
-            fun length(component: Component): Int {
-                return ((component as? TextComponent)?.let {
-                    val s = it.style()
-                    var i = 0
-                    if (s.hasDecoration(TextDecoration.BOLD)) i++
-                    if (s.hasDecoration(TextDecoration.ITALIC)) i++
-                    it.content().codePoints().map { c ->
-                        (if (c == ' '.code) 4 else (textWidth[c] ?: 0) + 1) + i
-                    }.sum()
-                } ?: 0) + component.children().sumOf {
-                    length(it)
-                }
-            }
             val component = WidthComponent(
                 length(target),
                 Component.text().append(target.font(key.key))

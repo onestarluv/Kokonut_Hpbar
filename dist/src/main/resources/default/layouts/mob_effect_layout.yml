@@ -1,3 +1,4 @@
+# Second image of each effect: the icon row moves up 24px when the player has a title line (default_layout.yml).
 mob_effect_absorption:  
   group: mob_effect
   group-align: center
@@ -13,6 +14,27 @@ mob_effect_absorption:
       conditions:
         1:
           first: "has_potion_effect:absorption"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_absorption
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:absorption"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_bad_omen:
@@ -32,6 +54,27 @@ mob_effect_bad_omen:
           first: "has_potion_effect:bad_omen"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_bad_omen
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:bad_omen"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_blindness:
   group: mob_effect
   group-align: center
@@ -47,6 +90,27 @@ mob_effect_blindness:
       conditions:
         1:
           first: "has_potion_effect:blindness"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_blindness
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:blindness"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_conduit_power:
@@ -66,6 +130,27 @@ mob_effect_conduit_power:
           first: "has_potion_effect:conduit_power"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_conduit_power
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:conduit_power"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_darkness:
   group: mob_effect
   group-align: center
@@ -81,6 +166,27 @@ mob_effect_darkness:
       conditions:
         1:
           first: "has_potion_effect:darkness"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_darkness
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:darkness"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_dolphins_grace:
@@ -100,6 +206,27 @@ mob_effect_dolphins_grace:
           first: "has_potion_effect:dolphins_grace"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_dolphins_grace
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:dolphins_grace"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_fire_resistance:
   group: mob_effect
   group-align: center
@@ -115,6 +242,27 @@ mob_effect_fire_resistance:
       conditions:
         1:
           first: "has_potion_effect:fire_resistance"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_fire_resistance
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:fire_resistance"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_glowing:
@@ -134,6 +282,27 @@ mob_effect_glowing:
           first: "has_potion_effect:glowing"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_glowing
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:glowing"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_haste:
   group: mob_effect
   group-align: center
@@ -149,6 +318,27 @@ mob_effect_haste:
       conditions:
         1:
           first: "has_potion_effect:haste"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_haste
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:haste"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_health_boost:
@@ -168,6 +358,27 @@ mob_effect_health_boost:
           first: "has_potion_effect:health_boost"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_health_boost
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:health_boost"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_hero_of_the_village:
   group: mob_effect
   group-align: center
@@ -183,6 +394,27 @@ mob_effect_hero_of_the_village:
       conditions:
         1:
           first: "has_potion_effect:hero_of_the_village"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_hero_of_the_village
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:hero_of_the_village"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_hunger:
@@ -202,6 +434,27 @@ mob_effect_hunger:
           first: "has_potion_effect:hunger"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_hunger
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:hunger"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_infested:
   group: mob_effect
   group-align: center
@@ -217,6 +470,27 @@ mob_effect_infested:
       conditions:
         1:
           first: "has_potion_effect:infested"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_infested
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:infested"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_instant_damage:
@@ -236,6 +510,27 @@ mob_effect_instant_damage:
           first: "has_potion_effect:instant_damage"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_instant_damage
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:instant_damage"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_instant_health:
   group: mob_effect
   group-align: center
@@ -251,6 +546,27 @@ mob_effect_instant_health:
       conditions:
         1:
           first: "has_potion_effect:instant_health"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_instant_health
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:instant_health"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_invisibility:
@@ -270,6 +586,27 @@ mob_effect_invisibility:
           first: "has_potion_effect:invisibility"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_invisibility
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:invisibility"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_jump_boost:
   group: mob_effect
   group-align: center
@@ -285,6 +622,27 @@ mob_effect_jump_boost:
       conditions:
         1:
           first: "has_potion_effect:jump_boost"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_jump_boost
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:jump_boost"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_levitation:
@@ -304,6 +662,27 @@ mob_effect_levitation:
           first: "has_potion_effect:levitation"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_levitation
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:levitation"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_luck:
   group: mob_effect
   group-align: center
@@ -319,6 +698,27 @@ mob_effect_luck:
       conditions:
         1:
           first: "has_potion_effect:luck"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_luck
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:luck"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_mining_fatigue:
@@ -338,6 +738,27 @@ mob_effect_mining_fatigue:
           first: "has_potion_effect:mining_fatigue"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_mining_fatigue
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:mining_fatigue"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_nausea:
   group: mob_effect
   group-align: center
@@ -353,6 +774,27 @@ mob_effect_nausea:
       conditions:
         1:
           first: "has_potion_effect:nausea"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_nausea
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:nausea"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_night_vision:
@@ -372,6 +814,27 @@ mob_effect_night_vision:
           first: "has_potion_effect:night_vision"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_night_vision
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:night_vision"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_oozing:
   group: mob_effect
   group-align: center
@@ -387,6 +850,27 @@ mob_effect_oozing:
       conditions:
         1:
           first: "has_potion_effect:oozing"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_oozing
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:oozing"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_poison:
@@ -406,6 +890,27 @@ mob_effect_poison:
           first: "has_potion_effect:poison"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_poison
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:poison"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_raid_omen:
   group: mob_effect
   group-align: center
@@ -421,6 +926,27 @@ mob_effect_raid_omen:
       conditions:
         1:
           first: "has_potion_effect:raid_omen"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_raid_omen
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:raid_omen"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_regeneration:
@@ -440,6 +966,27 @@ mob_effect_regeneration:
           first: "has_potion_effect:regeneration"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_regeneration
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:regeneration"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_resistance:
   group: mob_effect
   group-align: center
@@ -455,6 +1002,27 @@ mob_effect_resistance:
       conditions:
         1:
           first: "has_potion_effect:resistance"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_resistance
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:resistance"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_saturation:
@@ -474,6 +1042,27 @@ mob_effect_saturation:
           first: "has_potion_effect:saturation"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_saturation
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:saturation"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_slowness:
   group: mob_effect
   group-align: center
@@ -489,6 +1078,27 @@ mob_effect_slowness:
       conditions:
         1:
           first: "has_potion_effect:slowness"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_slowness
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:slowness"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_slow_falling:
@@ -508,6 +1118,27 @@ mob_effect_slow_falling:
           first: "has_potion_effect:slow_falling"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_slow_falling
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:slow_falling"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_speed:
   group: mob_effect
   group-align: center
@@ -523,6 +1154,27 @@ mob_effect_speed:
       conditions:
         1:
           first: "has_potion_effect:speed"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_speed
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:speed"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_strength:
@@ -542,6 +1194,27 @@ mob_effect_strength:
           first: "has_potion_effect:strength"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_strength
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:strength"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_trial_omen:
   group: mob_effect
   group-align: center
@@ -557,6 +1230,27 @@ mob_effect_trial_omen:
       conditions:
         1:
           first: "has_potion_effect:trial_omen"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_trial_omen
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:trial_omen"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_unluck:
@@ -576,6 +1270,27 @@ mob_effect_unluck:
           first: "has_potion_effect:unluck"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_unluck
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:unluck"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_water_breathing:
   group: mob_effect
   group-align: center
@@ -591,6 +1306,27 @@ mob_effect_water_breathing:
       conditions:
         1:
           first: "has_potion_effect:water_breathing"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_water_breathing
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:water_breathing"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_weakness:
@@ -610,6 +1346,27 @@ mob_effect_weakness:
           first: "has_potion_effect:weakness"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_weakness
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:weakness"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_weaving:
   group: mob_effect
   group-align: center
@@ -625,6 +1382,27 @@ mob_effect_weaving:
       conditions:
         1:
           first: "has_potion_effect:weaving"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_weaving
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:weaving"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
 mob_effect_wind_charged:
@@ -644,6 +1422,27 @@ mob_effect_wind_charged:
           first: "has_potion_effect:wind_charged"
           second: true
           operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_wind_charged
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:wind_charged"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: true
+          operation: "=="
 mob_effect_wither:
   group: mob_effect
   group-align: center
@@ -659,5 +1458,26 @@ mob_effect_wither:
       conditions:
         1:
           first: "has_potion_effect:wither"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
+          second: false
+          operation: "=="
+    2:
+      image: mob_effect_wither
+      x: 110
+      group-x: 40
+      y: 120
+      scale: 2
+      layer: 254
+      background: false
+      conditions:
+        1:
+          first: "has_potion_effect:wither"
+          second: true
+          operation: "=="
+        2:
+          first: has_title
           second: true
           operation: "=="
