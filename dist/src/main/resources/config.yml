@@ -4,7 +4,7 @@ pack-type: folder
 namespace: "betterhealthbar"
 default-duration: 60
 build-folder: "BetterHealthBar/build"
-default-height: 1
+default-height: 0.6
 look-degree: 20
 look-distance: 15
 merge-other-folder: []
