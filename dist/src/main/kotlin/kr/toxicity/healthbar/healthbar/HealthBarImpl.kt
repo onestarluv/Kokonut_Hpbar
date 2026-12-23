@@ -174,6 +174,7 @@ class HealthBarImpl(
         pair: HealthBarCreateEvent
     ) : AbstractRenderer(pair) {
 
+        private var hasVisibleLayout = false
         private val display = pair.createEntity(position,render()).apply {
             PLUGIN.nms().createBundler().run {
                 spawn(this)
@@ -202,7 +203,7 @@ class HealthBarImpl(
             bundler.send(event)
         }
 
-        override fun displays(): List<VirtualTextDisplay> = listOf(display)
+        override fun displays(): List<VirtualTextDisplay> = if (hasVisibleLayout) listOf(display) else emptyList()
 
         override fun work(): Boolean {
             val bundler = PLUGIN.nms().createBundler()
@@ -222,6 +223,7 @@ class HealthBarImpl(
         }
 
         private fun render(): WidthComponent {
+            hasVisibleLayout = false
             var comp = EMPTY_WIDTH_COMPONENT
             var max = 0
             val totals = groupTotals()
@@ -233,6 +235,7 @@ class HealthBarImpl(
                     r.canRender()
                 }
                 if (imageRender.isEmpty() && textRender.isEmpty()) return@forEach
+                hasVisibleLayout = true
                 val next = it.group?.let { s ->
                     indexes[s]
                 }?.next() ?: 0

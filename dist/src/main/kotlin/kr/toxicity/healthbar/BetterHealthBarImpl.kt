@@ -114,7 +114,9 @@ class BetterHealthBarImpl : BetterHealthBar() {
                 it.start()
             }
             log.add("Plugin enabled.")
-            if (!CompatibilityManager.usePackTypeNone || ConfigManagerImpl.packType() != PackType.NONE) scheduler.task {
+            // Generate the pack right here (not on the first tick): Nexo merges external_packs/kokonut_hpbar.zip
+            // while the server is still starting, so a later zip would only be picked up after the next restart.
+            if (!CompatibilityManager.usePackTypeNone || ConfigManagerImpl.packType() != PackType.NONE) run {
                 when (val result = reload(true)) {
                     is ReloadState.Success -> info(*log.toTypedArray())
                     is ReloadState.Failure -> {
@@ -157,7 +159,8 @@ class BetterHealthBarImpl : BetterHealthBar() {
     private fun reload(firstReload: Boolean): ReloadState {
         if (!onReload.compareAndSet(false, true)) return ReloadState.ON_RELOAD
         val time = System.currentTimeMillis()
-        var shouldGenerate = !firstReload
+        // Always rebuild the pack, also on startup, so layout/config/jar changes reach Nexo with one restart.
+        var shouldGenerate = true
         return runWithHandleException("Error has occurred while reloading.") {
             PackUploader.stop()
             DATA_FOLDER.run {

@@ -32,6 +32,8 @@ class TextLayoutImpl(
 ): TextLayout, LayoutImpl(layer, section) {
     companion object {
         private val defaultWidth = WidthKey(Key.key("minecraft", "default"), 0)
+        /** `translucent: true` 배경판 색. 셰이더(betterhealthbar_26_3/text.fsh isPlateColor)가 이 색을 반투명 회색으로 그린다. */
+        private const val PLATE_KEY = (4 shl 16) or (5 shl 8) or 6
     }
     private val property = section.getConfigurationSection("properties")?.let {
         PlaceholderOption.of(it)
@@ -64,6 +66,7 @@ class TextLayoutImpl(
      * ```
      * background:
      *   color: "446c70"
+     *   translucent: true  # optional: ignore color, draw a see-through grey plate (shader key colour)
      *   y: 62          # top edge, like an image's y
      *   height: 32
      *   padding: 8     # added on each side of the text
@@ -76,7 +79,7 @@ class TextLayoutImpl(
      * The plate is built from solid tiles of power-of-two widths so any width is a few glyphs.
      */
     private inner class Background(section: ConfigurationSection) {
-        private val color = (section.getString("color")?.toIntOrNull(16) ?: 0) or (0xFF shl 24)
+        private val color = (if (section.getBoolean("translucent")) PLATE_KEY else section.getString("color")?.toIntOrNull(16) ?: 0) or (0xFF shl 24)
         private val y = section.getInt("y")
         private val height = section.getInt("height").toHeight()
         val padding = section.getInt("padding")

@@ -35,15 +35,20 @@ class BetterHudCompatibility : Compatibility {
             addConstant("DISPLAY_HEIGHT", "8192.0 / 40.0")
             addTagSupplier(ShaderManager.ShaderType.TEXT_VERTEX) {
                 if (ConfigManagerImpl.useCoreShaders()) {
-                    val vsh = loadShaderLine("betterhealthbar_legacy/rendertype_text.vsh")
+                    // 26.3 text shader has no ChunkOffset; the legacy snippet breaks the whole pack on the client.
+                    val vsh = loadShaderLine("betterhealthbar_26_3/text.vsh")
                     ShaderManager.newTag()
-                        .add("GenerateOtherMainMethod", vsh.range("//GenerateOtherMainMethod"))
-                        .add("GenerateOtherDefinedMethod", vsh.range("//GenerateOtherDefinedMethod"))
+                        // The main snippet reads Sampler0, which BetterHud declares only outside GUI/see-through.
+                        .add("GenerateOtherMainMethod",
+                            listOf("#if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)") + vsh.range("//GenerateOtherMainMethod") + "#endif")
+                        // BetterHud's text.vsh already declares `out float applyColor`.
+                        .add("GenerateOtherDefinedMethod",
+                            vsh.range("//GenerateOtherDefinedMethod").filterNot { it.contains("applyColor;") })
                 } else ShaderManager.newTag()
             }
             addTagSupplier(ShaderManager.ShaderType.TEXT_FRAGMENT) {
                 if (ConfigManagerImpl.useCoreShaders()) {
-                    val fsh = loadShaderLine("betterhealthbar_legacy/rendertype_text.fsh")
+                    val fsh = loadShaderLine("betterhealthbar_26_3/text.fsh")
                     ShaderManager.newTag()
                         .add("GenerateOtherMainMethod", fsh.range("//GenerateOtherMainMethod"))
                         .add("GenerateOtherDefinedMethod", fsh.range("//GenerateOtherDefinedMethod"))

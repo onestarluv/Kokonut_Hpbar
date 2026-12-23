@@ -19,7 +19,7 @@ default_layout:
       y: 20
       scale: 2
       listener:
-        class: health_before
+        class: health_trail
     3:
       image: hp_fill
       x: 8
@@ -38,6 +38,7 @@ default_layout:
       layer: 10
       background:
         color: "446c70"
+        translucent: true
         y: 62
         height: 32
         padding: 8
@@ -57,6 +58,7 @@ default_layout:
       layer: 10
       background:
         color: "446c70"
+        translucent: true
         y: 102
         height: 72
         padding: 8

@@ -53,6 +53,8 @@ void main() {
     applyColor = 0;
 
 #if !defined(IS_GUI) && !defined(IS_SEE_THROUGH)
+    // The fog distance is recomputed after pulling the bar back: Kokonut_HUD computes it before this block,
+    // from the far-away spawn position, which fogs the whole bar into the sky colour at short render distances.
     //GenerateOtherMainMethod
     if (ProjMat[3].x != -1) {
         vec4 texColor = texture(Sampler0, UV0);
@@ -74,6 +76,8 @@ void main() {
                 pos.x += add.x;
                 pos.y += add.y;
                 pos.z -= add.z;
+                sphericalVertexDistance = fog_spherical_distance(pos);
+                cylindricalVertexDistance = fog_cylindrical_distance(pos);
             }
         }
     }

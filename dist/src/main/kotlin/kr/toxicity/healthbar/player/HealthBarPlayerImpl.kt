@@ -12,21 +12,29 @@ import kr.toxicity.healthbar.util.PLUGIN
 import kr.toxicity.healthbar.util.asyncTaskTimer
 import kr.toxicity.healthbar.util.call
 import org.bukkit.entity.Player
+import org.bukkit.metadata.FixedMetadataValue
 import org.bukkit.potion.PotionEffectType
 import java.util.*
 
 class HealthBarPlayerImpl(
     private val player: Player
 ): HealthBarPlayer {
+    private companion object {
+        /** Kokonut_UI 가 체력바 설정을 끈 플레이어에게 다는 메타데이터 (PlayerSettings.Setting.HEALTH_BAR). */
+        const val HEALTH_BAR_OFF = "kokonut_ui.health_bar_off"
+        const val VISIBLE_PLAYER_BARS = "kokonut_hpbar.visible_player_bars"
+    }
     override fun player(): Player = player
     override fun compareTo(other: HealthBarPlayer): Int = player.uniqueId.compareTo(other.player().uniqueId)
 
     private val updaterMap = HashMap<UUID, HealthBarUpdaterGroup>()
+    private var visiblePlayerBars = emptySet<UUID>()
     private val task = asyncTaskTimer(1, 1) {
         synchronized(updaterMap) {
             updaterMap.values.removeIf {
                 !it.update()
             }
+            publishVisiblePlayerBars()
         }
     }
 
@@ -36,6 +44,7 @@ class HealthBarPlayerImpl(
 
     override fun uninject() {
         task.cancel()
+        clear()
         PLUGIN.nms().uninject(this)
     }
 
@@ -45,6 +54,7 @@ class HealthBarPlayerImpl(
                 it.remove()
                 true
             }
+            publishVisiblePlayerBars()
         }
     }
 
@@ -53,6 +63,8 @@ class HealthBarPlayerImpl(
     }
 
     override fun showHealthBar(healthBar: HealthBar, trigger: HealthBarTrigger, entity: HealthBarEntity) {
+        // 메인 메뉴 → 설정 → "몬스터 체력바" 를 끈 플레이어 (Kokonut_UI PlayerSettings.HEALTH_BAR)
+        if (player.hasMetadata(HEALTH_BAR_OFF)) return
         if (ConfigManagerImpl.blacklistEntityType().contains(entity.entity().type)) return
         entity.mob()?.let {
             if (it.configuration().blacklist()) return
@@ -63,7 +75,7 @@ class HealthBarPlayerImpl(
             this,
             entity
         ).addPredicate {
-            player.canSee(entity.entity())
+            !player.hasMetadata(HEALTH_BAR_OFF) && player.canSee(entity.entity())
         }.addPredicate {
             when {
                 ConfigManagerImpl.disableToVehicleMob() && entity.entity().passengers.isNotEmpty() -> false
@@ -80,6 +92,23 @@ class HealthBarPlayerImpl(
             updaterMap.computeIfAbsent(entity.entity().uniqueId) {
                 HealthBarUpdaterGroupImpl(this, entity)
             }.addHealthBar(data)
+            publishVisiblePlayerBars()
+        }
+    }
+
+    private fun publishVisiblePlayerBars() {
+        val visible = updaterMap.values.asSequence()
+            .filter { group ->
+                group.entity().entity() is Player && group.updaters().any { it.renderer().displays().isNotEmpty() }
+            }
+            .map { it.entity().entity().uniqueId }
+            .toSet()
+        if (visible == visiblePlayerBars) return
+        visiblePlayerBars = visible
+        if (visible.isEmpty()) {
+            player.removeMetadata(VISIBLE_PLAYER_BARS, PLUGIN)
+        } else {
+            player.setMetadata(VISIBLE_PLAYER_BARS, FixedMetadataValue(PLUGIN, visible))
         }
     }
 

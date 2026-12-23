@@ -51,6 +51,11 @@ object PlayerManagerImpl : PlayerManager, BetterHealthBerManager {
     override fun reload(resource: PackResource) {
     }
 
+    override fun end() {
+        playerMap.values.forEach { it.uninject() }
+        playerMap.clear()
+    }
+
     override fun player(player: Player): HealthBarPlayer {
         return playerMap[player.uniqueId].ifNull { "This player is not online." }
     }

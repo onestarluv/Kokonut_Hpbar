@@ -1,14 +1,14 @@
 debug: false
 metrics: true
-pack-type: folder
+pack-type: zip
 namespace: "betterhealthbar"
 default-duration: 60
-build-folder: "BetterHealthBar/build"
+build-folder: "Nexo/pack/external_packs/kokonut_hpbar" # Nexo가 합쳐서 배포
 default-height: 0.6
 look-degree: 20
 look-distance: 15
 merge-other-folder: []
-enable-self-host: true
+enable-self-host: false
 self-host-port: 8163
 number-format: "#,###.0"
 blacklist-entity-type:

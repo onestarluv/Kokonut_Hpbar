@@ -9,6 +9,7 @@ plugins {
 
 dependencies {
     shade(libs.bundles.library.shaded)
+    compileOnly("kr.gomsv:Kokonut-Core:cbt-1.0")
 
     shade(project(":nms:v26_R3")) { isTransitive = false }
 
@@ -91,6 +92,7 @@ bukkitPluginYaml {
     foliaSupported = true
     libraries = dependenciesContent
     softDepend = listOf(
+        "Kokonut-Core",
         "Kokonut_HUD",
         "Kokonut_Model",
         "MythicMobs",

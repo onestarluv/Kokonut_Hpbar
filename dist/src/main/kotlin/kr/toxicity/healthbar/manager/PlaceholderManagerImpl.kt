@@ -6,9 +6,12 @@ import kr.toxicity.healthbar.api.manager.PlaceholderManager
 import kr.toxicity.healthbar.api.placeholder.PlaceholderContainer
 import kr.toxicity.healthbar.pack.PackResource
 import kr.toxicity.healthbar.util.ATTRIBUTE_MAX_HEALTH
+import kr.toxicity.healthbar.util.KoreanNames
+import kr.toxicity.healthbar.util.PlayerBarName
 import kr.toxicity.healthbar.util.armor
 import kr.toxicity.healthbar.util.placeholder
 import kr.toxicity.healthbar.util.warn
+import org.bukkit.Bukkit
 import org.bukkit.NamespacedKey
 import org.bukkit.Registry
 import org.bukkit.entity.Player
@@ -42,7 +45,12 @@ object PlaceholderManagerImpl : PlaceholderManager, BetterHealthBerManager {
                 e.entity.entity().type.toString().lowercase()
             }
             addPlaceholder("entity_name") { e: HealthBarCreateEvent ->
-                e.entity.entity().name
+                val entity = e.entity.entity()
+                if (entity is Player && Bukkit.getPluginManager().isPluginEnabled("Kokonut-Core")) {
+                    PlayerBarName.resolve(entity)
+                } else {
+                    KoreanNames.nameOf(entity)
+                }
             }
         }
         PlaceholderContainer.BOOL.run {

@@ -29,7 +29,9 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BetterHealthBar"
+rootProject.name = "kokonut_hpbar"
+
+includeBuild("..")
 
 include(
     "api",

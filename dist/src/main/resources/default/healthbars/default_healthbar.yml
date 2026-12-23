@@ -10,7 +10,7 @@ default_healthbar:
     - look
   position-equation:
     x: 0
-    y: 0.0625sin(t / 20 * pi)
+    y: 0
     z: 0
   groups:
     - default_layout

@@ -22,11 +22,22 @@ layout(location = 3) in vec2 texCoord0;
 layout(location = 0) out vec4 fragColor;
 #endif
 
+// Text background plates with `translucent: true` are painted with the key colour 4,5,6 (TextLayoutImpl.PLATE_KEY)
+// and drawn as betterhealthbar_plate(): a see-through grey plate. No comments inside the marked blocks:
+// BetterHud may join their lines.
 //GenerateOtherDefinedMethod
 layout(location = 4) in float applyColor;
 
 bool isEncodeColor(vec4 color) {
     return color.x == 1.0 / 255.0 && color.y == 2.0 / 255.0 && color.z == 3.0 / 255.0;
+}
+
+vec4 betterhealthbar_plate() {
+    return vec4(0.2, 0.2, 0.2, 0.55);
+}
+bool isPlateColor(vec4 color) {
+    vec3 c = color.rgb * 255.0;
+    return abs(c.r - 4.0) < 0.5 && abs(c.g - 5.0) < 0.5 && abs(c.b - 6.0) < 0.5;
 }
 //GenerateOtherDefinedMethod
 
@@ -60,7 +71,8 @@ void main() {
 
     //GenerateOtherMainMethod
     if (applyColor > 0 && texColor.a > 0) {
-        color = vec4(texColor.rgb, isEncodeColor(texColor) ? 0.0 : 1.0) * vertexColor * ColorModulator;
+        if (isPlateColor(texColor)) color = betterhealthbar_plate() * vertexColor * ColorModulator;
+        else color = vec4(texColor.rgb, isEncodeColor(texColor) ? 0.0 : 1.0) * vertexColor * ColorModulator;
     }
     //GenerateOtherMainMethod
 

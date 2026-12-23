@@ -6,6 +6,7 @@ import kr.toxicity.healthbar.api.placeholder.PlaceholderContainer
 import kr.toxicity.healthbar.api.placeholder.PlaceholderOption
 import kr.toxicity.healthbar.pack.PackResource
 import kr.toxicity.healthbar.util.ATTRIBUTE_MAX_HEALTH
+import kr.toxicity.healthbar.util.HealthTrail
 import kr.toxicity.healthbar.util.armor
 import kr.toxicity.healthbar.util.ifNull
 import org.bukkit.configuration.ConfigurationSection
@@ -22,6 +23,12 @@ object ListenerManagerImpl : ListenerManager, BetterHealthBerManager {
         "health_before" to {
             HealthBarListener {
                 (it.entity.entity().health + it.entity.entity().lastDamage) / it.entity.entity().getAttribute(ATTRIBUTE_MAX_HEALTH)!!.value
+            }
+        },
+        // 맞기 전 체력에서 잠깐 멈췄다가 지금 체력까지 줄어드는 잔상 (HealthTrail)
+        "health_trail" to {
+            HealthBarListener {
+                HealthTrail.value(it.entity.entity(), it.entity.entity().getAttribute(ATTRIBUTE_MAX_HEALTH)!!.value)
             }
         },
         "absorption" to {

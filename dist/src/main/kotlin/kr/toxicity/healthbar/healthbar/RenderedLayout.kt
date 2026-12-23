@@ -48,7 +48,9 @@ class RenderedLayout(group: LayoutGroup, pair: HealthBarCreateEvent) {
 
         fun update(bundler: PacketBundler, totals: Map<String, Int>): Boolean {
             entities.removeIf {
-                !it.hasNext()
+                if (it.hasNext()) return@removeIf false
+                it.remove(bundler)
+                true
             }
             val imageMap = entities.filter {
                 it.canBeRendered(bundler)
