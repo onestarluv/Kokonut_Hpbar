@@ -8,6 +8,7 @@ import kr.toxicity.healthbar.api.nms.NMS
 import kr.toxicity.healthbar.api.pack.PackType
 import kr.toxicity.healthbar.api.plugin.ReloadState
 import kr.toxicity.healthbar.api.scheduler.WrappedScheduler
+import kr.toxicity.healthbar.compatibility.ModelTopAdapter
 import kr.toxicity.healthbar.manager.*
 import kr.toxicity.healthbar.pack.PackGenerator
 import kr.toxicity.healthbar.pack.PackResource
@@ -16,7 +17,6 @@ import kr.toxicity.healthbar.scheduler.FoliaScheduler
 import kr.toxicity.healthbar.scheduler.StandardScheduler
 import kr.toxicity.healthbar.util.*
 import kr.toxicity.healthbar.version.MinecraftVersion
-import kr.toxicity.model.api.tracker.EntityTrackerRegistry
 import net.kyori.adventure.platform.bukkit.BukkitAudiences
 import net.kyori.adventure.text.Component
 import net.kyori.adventure.text.event.ClickEvent
@@ -83,11 +83,7 @@ class BetterHealthBarImpl : BetterHealthBar() {
         }
         nms = kr.toxicity.healthbar.nms.v26_R3.NMSImpl()
         if (manager.isPluginEnabled("Kokonut_Model")) {
-            model = ModelAdapter {
-                EntityTrackerRegistry.registry(it.uniqueId)?.trackers()?.maxOfOrNull { t ->
-                    t.height()
-                }
-            }
+            model = ModelTopAdapter()
             log.add("Kokonut_Model support enabled.")
         }
         audiences = BukkitAudiences.create(this)
