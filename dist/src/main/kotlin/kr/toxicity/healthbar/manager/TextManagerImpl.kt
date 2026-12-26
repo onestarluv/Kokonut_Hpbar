@@ -182,7 +182,8 @@ object TextManagerImpl : TextManager, BetterHealthBerManager {
             }
         }
 
-        val bitMapList = ArrayList<TextBitmap>()
+        // Keyed by the first character: pages finish in any order, but every server must build the same pack.
+        val bitMaps = TreeMap<Int, TextBitmap>()
         imageMap.forEach {
             fun save(image: List<CharImage>) {
                 val array = JsonArray()
@@ -203,8 +204,8 @@ object TextManagerImpl : TextManager, BetterHealthBerManager {
                     array.add(JsonPrimitive(sb.toString()))
                     sb.setLength(0)
                 }
-                synchronized(bitMapList) {
-                    bitMapList.add(TextBitmap(target, array))
+                synchronized(bitMaps) {
+                    bitMaps[image.first().char] = TextBitmap(target, array)
                 }
             }
             it.value.toList().split(SPLIT_SIZE * SPLIT_SIZE).forEachAsync { list ->
@@ -220,7 +221,7 @@ object TextManagerImpl : TextManager, BetterHealthBerManager {
         return HealthBarTextImpl(
             path,
             Collections.unmodifiableMap(charWidth),
-            Collections.unmodifiableList(bitMapList),
+            Collections.unmodifiableList(ArrayList(bitMaps.values)),
             height
         )
     }

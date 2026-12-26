@@ -8,6 +8,7 @@ import java.io.File
 import java.io.OutputStream
 import java.security.DigestOutputStream
 import java.security.MessageDigest
+import java.time.LocalDateTime
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
 import java.util.zip.ZipEntry
@@ -16,6 +17,7 @@ import java.util.zip.ZipOutputStream
 object PackGenerator {
 
     private val separator = File.separatorChar
+    private val ENTRY_TIME = LocalDateTime.of(1980, 1, 1, 0, 0)
 
     private interface Pack : AutoCloseable {
         fun zip(resource: PackResource): Map<String, ByteArray>
@@ -167,28 +169,24 @@ object PackGenerator {
                 val get = target.supplier()
                 val name = if (prefix.isNotEmpty()) "$prefix/${target.dir}" else target.dir
                 byteMap[name] = get
-                synchronized(zip) {
-                    zip.putNextEntry(ZipEntry(name))
-                    zip.write(get)
-                    zip.closeEntry()
-                }
             }
             resource.merge.forEachAsync {
                 save("", it)
             }
             loadBuiltInAssets { s: String, byte: ByteArray ->
                 byteMap[s] = byte
-                synchronized(zip) {
-                    zip.putNextEntry(ZipEntry(s))
-                    zip.write(byte)
-                    zip.closeEntry()
-                }
             }
             resource.font.forEachAsync {
                 save("assets/$NAMESPACE/font", it)
             }
             resource.textures.forEachAsync {
                 save("assets/$NAMESPACE/textures", it)
+            }
+            // Fixed order and time, so the same content gives the same file on every server.
+            byteMap.toSortedMap().forEach { (name, bytes) ->
+                zip.putNextEntry(ZipEntry(name).apply { setTimeLocal(ENTRY_TIME) })
+                zip.write(bytes)
+                zip.closeEntry()
             }
             return byteMap
         }
