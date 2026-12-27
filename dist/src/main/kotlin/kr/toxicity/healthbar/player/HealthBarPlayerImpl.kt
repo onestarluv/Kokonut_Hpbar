@@ -20,8 +20,9 @@ class HealthBarPlayerImpl(
     private val player: Player
 ): HealthBarPlayer {
     private companion object {
-        /** Kokonut_UI 가 체력바 설정을 끈 플레이어에게 다는 메타데이터 (PlayerSettings.Setting.HEALTH_BAR). */
-        const val HEALTH_BAR_OFF = "kokonut_ui.health_bar_off"
+        /** Kokonut_UI 가 체력바 설정을 끈 플레이어에게 다는 메타데이터 (PlayerSettings.Setting.MOB_HEALTH_BAR · PLAYER_HEALTH_BAR). */
+        const val MOB_HEALTH_BAR_OFF = "kokonut_ui.health_bar_off"
+        const val PLAYER_HEALTH_BAR_OFF = "kokonut_ui.player_health_bar_off"
         const val VISIBLE_PLAYER_BARS = "kokonut_hpbar.visible_player_bars"
     }
     override fun player(): Player = player
@@ -63,8 +64,9 @@ class HealthBarPlayerImpl(
     }
 
     override fun showHealthBar(healthBar: HealthBar, trigger: HealthBarTrigger, entity: HealthBarEntity) {
-        // 메인 메뉴 → 설정 → "몬스터 체력바" 를 끈 플레이어 (Kokonut_UI PlayerSettings.HEALTH_BAR)
-        if (player.hasMetadata(HEALTH_BAR_OFF)) return
+        // 메인 메뉴 → 설정 → "몹 체력바" · "플레이어 체력바" 를 끈 플레이어
+        val off = if (entity.entity() is Player) PLAYER_HEALTH_BAR_OFF else MOB_HEALTH_BAR_OFF
+        if (player.hasMetadata(off)) return
         if (ConfigManagerImpl.blacklistEntityType().contains(entity.entity().type)) return
         entity.mob()?.let {
             if (it.configuration().blacklist()) return
@@ -75,7 +77,7 @@ class HealthBarPlayerImpl(
             this,
             entity
         ).addPredicate {
-            !player.hasMetadata(HEALTH_BAR_OFF) && player.canSee(entity.entity())
+            !player.hasMetadata(off) && player.canSee(entity.entity())
         }.addPredicate {
             when {
                 ConfigManagerImpl.disableToVehicleMob() && entity.entity().passengers.isNotEmpty() -> false
