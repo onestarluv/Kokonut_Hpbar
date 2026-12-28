@@ -1,3 +1,37 @@
+# Kokonut_Hpbar
+
+에고버스 전용 머리 위 체력바입니다(Paper 26.3 / Java 25). 플러그인 이름은 `kokonut_hpbar`이고 [BetterHealthBar](https://github.com/toxicity188/BetterHealthBar3)를 고쳐 씁니다. 원본 설명은 아래 "원본 README"에 그대로 두었습니다.
+
+## 원본과 다른 점
+
+- **26.3 전용**: 다른 버전의 NMS 모듈과 Skript, Parties, LevelledMobs, ModelEngine, Geyser·Floodgate 연동을 뺐습니다. BetterHud와 BetterModel 연동은 `Kokonut_HUD`와 `Kokonut_Model`에 맞췄습니다.
+- **모양**: 체력바 틀과 10% 눈금, 갈무리9 이름, 이름 길이에 맞춰 늘어나는 반투명 배경판, 가운데 정렬한 효과 아이콘.
+- **피해 잔상**: 맞으면 이전 체력에서 잠깐 멈췄다가 지금 체력까지 줄어듭니다(`util/HealthTrail`).
+- **이름**: 바닐라 몹은 한국어 이름(`entity_names_ko.properties`)입니다. 플레이어는 칭호와 닉네임 두 줄이고 장착한 색을 입힙니다(`util/PlayerBarName`, Kokonut-Core 값).
+- **높이**: 기본 0.6입니다(`config.yml` `default-height`). Kokonut_Model 모델이 있는 몹은 지금 자세의 모델 꼭대기에 맞춥니다(`compatibility/ModelTopAdapter`).
+- **끄기 설정**: Kokonut_UI 설정에서 몹 체력바와 플레이어 체력바를 따로 끕니다. 끈 플레이어에게 달린 메타데이터 `kokonut_ui.health_bar_off`(몹)와 `kokonut_ui.player_health_bar_off`(플레이어)를 `HealthBarPlayerImpl`이 확인합니다.
+- **다른 플러그인용**: 지금 체력바가 보이는 플레이어의 UUID 목록을 보는 사람의 메타데이터 `kokonut_hpbar.visible_player_bars`에 넣습니다.
+
+## 리소스팩
+
+- `plugins/Nexo/pack/external_packs/kokonut_hpbar`(`config.yml` `build-folder`)에 만들고 Nexo가 합쳐서 배포합니다.
+- 팩은 늘 같은 순서와 시각으로 만듭니다. 서버마다 파일이 다르면 서버를 옮길 때 팩을 다시 받게 되므로, 팩을 만드는 코드를 고칠 때 이 순서를 지켜야 합니다.
+- 체력바 모양은 `dist/src/main/resources/default/`의 `healthbars`·`layouts`·`images`·`texts`에 있습니다.
+
+## 빌드
+
+`core` 폴더에서 실행합니다. 결과는 `core/plugin/`에 모입니다.
+
+```powershell
+.\gradlew.bat buildHpbar -x deployPlugins
+```
+
+---
+
+# 원본 README
+
+아래는 원본 BetterHealthBar의 설명입니다. 지원 버전과 연동 목록은 이 포크와 다릅니다.
+
 <div align="center">  
   
 ![healthbar](https://github.com/toxicity188/BetterHealthBar3/assets/114675706/8af7d97c-3277-42f7-bccd-d5e124dfa5df)  
